@@ -1,0 +1,39 @@
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+// import App from "./App.tsx";
+import { BrowserRouter, Routes, Route } from "react-router";
+import MainLayout from "./layouts/MainLayout/MainLayout.tsx";
+import Home from "./pages/Home.tsx";
+import AdminLayout from "./layouts/AdminLayout/AdminLayout.tsx";
+import AdminDashboard from "./pages/AdminDashboard.tsx";
+import AuthLayout from "./layouts/AuthLayout/AuthLayout.tsx";
+import Login from "./pages/Login.tsx";
+import AdminCategories from "./pages/AdminCategories.tsx";
+import AdminCashier from "./pages/AdminCashier.tsx";
+import AdminUsers from "./pages/AdminUsers.tsx";
+import AdminInvoice from "./pages/AdminInvoice.tsx";
+import AdminSuppliers from "./pages/AdminSuppliers.tsx";
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<MainLayout />}>
+          <Route index element={<Home />} />
+        </Route>
+        <Route element={<AuthLayout />}>
+          <Route path="auth" element={<Login />} />
+        </Route>
+        <Route path="admin" element={<AdminLayout />}>
+          <Route path="/admin/dashboard" element={<AdminDashboard />} />
+          <Route path="/admin/invoice" element={<AdminInvoice />} />
+          <Route path="/admin/suppliers" element={<AdminSuppliers />} />
+          <Route path="/admin/categories" element={<AdminCategories />} />
+          <Route path="/admin/cashier" element={<AdminCashier />} />
+          <Route path="/admin/users" element={<AdminUsers />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  </StrictMode>
+);
