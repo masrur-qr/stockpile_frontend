@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import PlusIcon from "../../public/images/plus.png";
 
 export default function AdminCategories() {
   return (
@@ -32,9 +33,10 @@ export default function AdminCategories() {
         <h4 className="flex-2">
           <Link
             to={"/admin/suppliers"}
-            className="text-[0.833vw] text-[#47B841] flex items-center no-underline  h-[4.688vw] px-[5.208vw] border-[#47B841] rounded-[1.042vw] border-[0.104vw]"
+            className="text-[0.833vw] text-[#47B841] flex items-center gap-[1.563vw] no-underline h-[4.688vw] px-[1.042vw] border-[#47B841] rounded-[1.042vw] border-[0.104vw]"
           >
-            Add Cashier
+            <img src={PlusIcon} alt="" />
+            <span>Add New Category</span>
           </Link>
         </h4>
       </div>
