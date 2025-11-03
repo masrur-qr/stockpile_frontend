@@ -13,6 +13,7 @@ import { useState } from "react";
 
 export default function AdminLayout() {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(1);
 
   const handleOpenMenu = () => {
     setOpen(!open);
@@ -26,60 +27,84 @@ export default function AdminLayout() {
             <img className="w-[8.542vw]" src={LogoImage} alt="LogoImage" />
           </div>
           <div className="mt-[1.927vw] flex items-center gap-[0.521vw]">
-            <img src={AdminAvatar} alt="AdminAvatar" />
+            <img
+              src={AdminAvatar}
+              alt="AdminAvatar"
+              className="w-[2.604vw] h-[2.604vw]"
+            />
             <div>
-              <h3 className="font-medium text-[0.0.729vw]">Masrur</h3>
+              <h3 className="font-medium text-[0.729vw]">Masrur</h3>
               <p className="text-[0.573vw]">shost@gmail.com</p>
             </div>
           </div>
           <div className="mt-[2.24vw] w-full">
-            <div className="flex items-center gap-[0.781vw] mb-[1.146vw]">
+            <div
+              onClick={() => setActive(1)}
+              className="flex items-center gap-[0.781vw] mb-[0.729vw]"
+            >
               <img
                 src={DashBoardIcon}
                 alt="DashBoardIcon"
                 className="w-[1.25vw] h-[1.25vw]"
               />
               <Link
-                className="text-[#fff] text-[0.833vw] no-underline"
+                className={`${
+                  active == 1 ? "bg-[#fff] text-[#0085F9]" : "text-[#fff]"
+                } text-[0.833vw] no-underline rounded-tl-[100vmax] rounded-bl-[100vmax] w-full py-[0.417vw] pl-[0.781vw] links`}
                 to={"/admin/dashboard"}
               >
                 Dashboard
               </Link>
             </div>
-            <div className="flex items-center gap-[0.781vw] mb-[1.146vw]">
+            <div
+              onClick={() => setActive(2)}
+              className="flex items-center gap-[0.781vw] mb-[0.729vw]"
+            >
               <img
                 src={InvoiceIcon}
                 alt="DashBoardIcon"
                 className="w-[1.25vw] h-[1.25vw]"
               />
               <Link
-                className="text-[#fff] text-[0.833vw] no-underline"
+                className={`${
+                  active == 2 ? "bg-[#fff] text-[#0085F9]" : "text-[#fff]"
+                } text-[0.833vw] no-underline rounded-tl-[100vmax] rounded-bl-[100vmax] w-full py-[0.417vw] pl-[0.781vw] links`}
                 to={"/admin/invoice"}
               >
                 Invoice
               </Link>
             </div>
-            <div className="flex items-center gap-[0.781vw] mb-[1.146vw]">
+            <div
+              onClick={() => setActive(3)}
+              className="flex items-center gap-[0.781vw] mb-[1.146vw]"
+            >
               <img
                 src={SuppliersIcon}
                 alt="DashBoardIcon"
                 className="w-[1.25vw] h-[1.25vw]"
               />
               <Link
-                className="text-[#fff] text-[0.833vw] no-underline"
+                className={`${
+                  active == 3 ? "bg-[#fff] text-[#0085F9]" : "text-[#fff]"
+                } text-[0.833vw] no-underline rounded-tl-[100vmax] rounded-bl-[100vmax] w-full py-[0.417vw] pl-[0.781vw] links`}
                 to={"/admin/suppliers"}
               >
                 Suppliers
               </Link>
             </div>
-            <div className="flex items-center gap-[0.781vw] mb-[1.146vw]">
+            <div
+              onClick={() => setActive(4)}
+              className="flex items-center gap-[0.781vw] mb-[1.146vw]"
+            >
               <img
                 src={CategoriesIcon}
                 alt="DashBoardIcon"
                 className="w-[1.25vw] h-[1.25vw]"
               />
               <Link
-                className="text-[#fff] text-[0.833vw] no-underline"
+                className={`${
+                  active == 4 ? "bg-[#fff] text-[#0085F9]" : "text-[#fff]"
+                } text-[0.833vw] no-underline rounded-tl-[100vmax] rounded-bl-[100vmax] w-full py-[0.417vw] pl-[0.781vw] links`}
                 to={"/admin/categories"}
               >
                 Categories
@@ -100,20 +125,34 @@ export default function AdminLayout() {
             </div>
             <div
               className={`border-l-[0.104vw] border-[#fff] ml-[0.521vw] ${
-                open == false ? "h-[60px]" : "h-[0px]"
+                open == true ? "h-[70px] opacity-[1]" : "h-[0px] opacity-[0]"
               } links-container`}
             >
-              <div className="flex items-center bg-[#F3F4FF] h-[1.615vw] gap-[0.781vw] ml-[1.302vw] pl-[1.042vw] rounded-tl-[100vmax] rounded-bl-[100vmax] mb-[0.521vw]">
+              <div
+                onClick={() => setActive(6)}
+                className={`${
+                  active == 6 ? "bg-[#F3F4FF] text-[#0085F9]" : "text-[#fff]"
+                } flex items-center gap-[0.781vw] ml-[1.302vw] h-[1.615vw] pl-[1.042vw] rounded-tl-[100vmax] rounded-bl-[100vmax] mb-[0.521vw] links`}
+              >
                 <Link
-                  className="text-[0.729vw] text-[#0085F9] no-underline"
+                  className={`${
+                    active == 6 ? "text-[#0085F9]" : "text-[#fff]"
+                  } text-[0.729vw]  no-underline links`}
                   to={"/admin/cashier"}
                 >
                   Cashier
                 </Link>
               </div>
-              <div className="flex items-center gap-[0.781vw] ml-[1.302vw]">
+              <div
+                onClick={() => setActive(7)}
+                className={`${
+                  active == 7 ? "bg-[#F3F4FF] text-[#0085F9]" : "text-[#fff]"
+                } flex items-center gap-[0.781vw] ml-[1.302vw] h-[1.615vw] pl-[1.042vw] rounded-tl-[100vmax] rounded-bl-[100vmax] mb-[0.521vw] links`}
+              >
                 <Link
-                  className="text-[#fff] text-[0.729vw] no-underline"
+                  className={`${
+                    active == 7 ? "text-[#0085F9]" : "text-[#fff]"
+                  } text-[0.729vw]  no-underline links`}
                   to={"/admin/users"}
                 >
                   Admin

@@ -1,23 +1,18 @@
 import { Link } from "react-router";
-import PlusIcon from "../../public/images/plus.png";
+import AddLink from "../components/AddLink/AddLink";
+import Search from "../components/Search/Search";
 
 export default function AdminUsers() {
   return (
     <div className="flex-2 h-[100vh] bg-[#F3F4FF] px-[3.125vw] py-[2.604vw]">
       <div className="flex items-center gap-[1.563vw] mb-[2.083vw]">
         <h2 className="text-[#0085F9] text-[1.354vw] font-bold">Users</h2>
-        <div className="bg-[#0085F9] w-[10px] h-[10px] rounded-[100%]"></div>
+        <div className="bg-[#0085F9] w-[0.521vw] h-[0.521vw] rounded-[100%]"></div>
         <h2 className="text-[#0085F9] text-[1.354vw] font-bold">Admin</h2>
       </div>
 
       {/* search bar */}
-      <div>
-        <input
-          className="h-[1.667vw] w-[20.833vw] rounded-[100vmax] border-none px-[3.125vw]"
-          type="text"
-          placeholder="Поиск..."
-        />
-      </div>
+      <Search />
 
       {/* items list */}
       <div className="mt-[1.042vw] flex items-center flex-wrap gap-[1.042vw]">
@@ -57,15 +52,7 @@ export default function AdminUsers() {
             </div>
           </div>
         </div>
-        <h4 className="flex-2">
-          <Link
-            to={"/admin/suppliers"}
-            className="text-[0.833vw] text-[#47B841] flex items-center gap-[1.563vw] no-underline h-[4.688vw] px-[1.042vw] border-[#47B841] rounded-[1.042vw] border-[0.104vw]"
-          >
-            <img src={PlusIcon} alt="" />
-            <span>Add Admin</span>
-          </Link>
-        </h4>
+        <AddLink text="Add Admin" />
       </div>
     </div>
   );

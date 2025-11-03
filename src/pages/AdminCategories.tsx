@@ -1,5 +1,6 @@
 import { Link } from "react-router";
-import PlusIcon from "../../public/images/plus.png";
+import Search from "../components/Search/Search";
+import AddLink from "../components/AddLink/AddLink";
 
 export default function AdminCategories() {
   return (
@@ -9,13 +10,7 @@ export default function AdminCategories() {
       </h2>
 
       {/* search bar */}
-      <div>
-        <input
-          className="h-[1.667vw] w-[20.833vw] rounded-[100vmax] border-none px-[3.125vw]"
-          type="text"
-          placeholder="Поиск..."
-        />
-      </div>
+      <Search />
 
       {/* Lists */}
       <div className="flex items-center mt-[1.042vw] gap-[1.042vw]">
@@ -30,15 +25,7 @@ export default function AdminCategories() {
         </Link>
 
         {/* add new button */}
-        <h4 className="flex-2">
-          <Link
-            to={"/admin/suppliers"}
-            className="text-[0.833vw] text-[#47B841] flex items-center gap-[1.563vw] no-underline h-[4.688vw] px-[1.042vw] border-[#47B841] rounded-[1.042vw] border-[0.104vw]"
-          >
-            <img src={PlusIcon} alt="" />
-            <span>Add New Category</span>
-          </Link>
-        </h4>
+        <AddLink text="Add New category"/>
       </div>
     </div>
   );
