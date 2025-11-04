@@ -14,6 +14,8 @@ import AdminCashier from "./pages/AdminCashier.tsx";
 import AdminUsers from "./pages/AdminUsers.tsx";
 import AdminInvoice from "./pages/AdminInvoice.tsx";
 import AdminSuppliers from "./pages/AdminSuppliers.tsx";
+import AdminAddSuppliers from "./pages/AdminAddSuppliers.tsx";
+import AdminAddCategory from "./pages/AdminAddCategory.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -29,7 +31,9 @@ createRoot(document.getElementById("root")!).render(
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin/invoice" element={<AdminInvoice />} />
           <Route path="/admin/suppliers" element={<AdminSuppliers />} />
+          <Route path="/admin/add/suppliers" element={<AdminAddSuppliers />} />
           <Route path="/admin/categories" element={<AdminCategories />} />
+          <Route path="/admin/add/categories" element={<AdminAddCategory />} />
           <Route path="/admin/cashier" element={<AdminCashier />} />
           <Route path="/admin/users" element={<AdminUsers />} />
         </Route>

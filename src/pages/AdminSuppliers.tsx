@@ -34,7 +34,7 @@ export default function AdminSuppliers() {
 
         {/* add new button */}
 
-        <AddLink text={"Add New Supplier"}/>
+        <AddLink text={"Add New Supplier"} path={"/admin/add/suppliers"}/>
       </div>
     </div>
   );
