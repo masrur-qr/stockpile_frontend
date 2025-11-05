@@ -1,4 +1,4 @@
-import { StrictMode } from "react";
+// import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 // import App from "./App.tsx";
@@ -16,28 +16,30 @@ import AdminInvoice from "./pages/AdminInvoice.tsx";
 import AdminSuppliers from "./pages/AdminSuppliers.tsx";
 import AdminAddSuppliers from "./pages/AdminAddSuppliers.tsx";
 import AdminAddCategory from "./pages/AdminAddCategory.tsx";
+import AdminAddCashier from "./pages/AdminAddCashier.tsx";
+import AdminAddUser from "./pages/AdminAddUser.tsx";
 
 createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <BrowserRouter>
-      <Routes>
-        <Route element={<MainLayout />}>
-          <Route index element={<Home />} />
-        </Route>
-        <Route element={<AuthLayout />}>
-          <Route path="auth" element={<Login />} />
-        </Route>
-        <Route path="admin" element={<AdminLayout />}>
-          <Route path="/admin/dashboard" element={<AdminDashboard />} />
-          <Route path="/admin/invoice" element={<AdminInvoice />} />
-          <Route path="/admin/suppliers" element={<AdminSuppliers />} />
-          <Route path="/admin/add/suppliers" element={<AdminAddSuppliers />} />
-          <Route path="/admin/categories" element={<AdminCategories />} />
-          <Route path="/admin/add/categories" element={<AdminAddCategory />} />
-          <Route path="/admin/cashier" element={<AdminCashier />} />
-          <Route path="/admin/users" element={<AdminUsers />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
-  </StrictMode>
+  <BrowserRouter>
+    <Routes>
+      <Route element={<MainLayout />}>
+        <Route index element={<Home />} />
+      </Route>
+      <Route element={<AuthLayout />}>
+        <Route path="auth" element={<Login />} />
+      </Route>
+      <Route path="admin" element={<AdminLayout />}>
+        <Route path="/admin/dashboard" element={<AdminDashboard />} />
+        <Route path="/admin/invoice" element={<AdminInvoice />} />
+        <Route path="/admin/suppliers" element={<AdminSuppliers />} />
+        <Route path="/admin/add/suppliers" element={<AdminAddSuppliers />} />
+        <Route path="/admin/categories" element={<AdminCategories />} />
+        <Route path="/admin/add/categories" element={<AdminAddCategory />} />
+        <Route path="/admin/cashier" element={<AdminCashier />} />
+        <Route path="/admin/add/cashier" element={<AdminAddCashier />} />
+        <Route path="/admin/users" element={<AdminUsers />} />
+        <Route path="/admin/add/users" element={<AdminAddUser />} />
+      </Route>
+    </Routes>
+  </BrowserRouter>
 );
