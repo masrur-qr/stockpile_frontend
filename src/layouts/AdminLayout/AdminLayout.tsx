@@ -118,23 +118,23 @@ export default function AdminLayout() {
               />
               <button
                 onClick={handleOpenMenu}
-                className="text-[#fff] text-[0.833vw] no-underline border-none bg-transparent cursor-pointer"
+                className="text-[#fff] text-[0.833vw] pl-[0.781vw] no-underline border-none bg-transparent cursor-pointer"
               >
                 Users
               </button>
             </div>
             <div
               className={`border-l-[0.104vw] border-[#fff] ml-[0.521vw] ${
-                open == true ? "h-[70px] opacity-[1]" : "h-[0px] opacity-[0]"
+                open == true ? "h-[3.846vw] opacity-[1]" : "h-[0px] opacity-[0]"
               } links-container`}
             >
               <div
-                onClick={() => setActive(6)}
                 className={`${
                   active == 6 ? "bg-[#F3F4FF] text-[#0085F9]" : "text-[#fff]"
                 } flex items-center gap-[0.781vw] ml-[1.302vw] h-[1.615vw] pl-[1.042vw] rounded-tl-[100vmax] rounded-bl-[100vmax] mb-[0.521vw] links`}
               >
                 <Link
+                  onClick={() => setActive(6)}
                   className={`${
                     active == 6 ? "text-[#0085F9]" : "text-[#fff]"
                   } text-[0.729vw]  no-underline links`}
@@ -144,12 +144,12 @@ export default function AdminLayout() {
                 </Link>
               </div>
               <div
-                onClick={() => setActive(7)}
                 className={`${
                   active == 7 ? "bg-[#F3F4FF] text-[#0085F9]" : "text-[#fff]"
                 } flex items-center gap-[0.781vw] ml-[1.302vw] h-[1.615vw] pl-[1.042vw] rounded-tl-[100vmax] rounded-bl-[100vmax] mb-[0.521vw] links`}
               >
                 <Link
+                  onClick={() => setActive(7)}
                   className={`${
                     active == 7 ? "text-[#0085F9]" : "text-[#fff]"
                   } text-[0.729vw]  no-underline links`}
@@ -162,7 +162,11 @@ export default function AdminLayout() {
           </div>
         </div>
         <div className="flex items-center gap-[0.781vw]">
-          <img src={LogOutIcon} alt="LogOutIcon" />
+          <img
+            src={LogOutIcon}
+            alt="LogOutIcon"
+            className="w-[1.25vw] h-[1.25vw]"
+          />
           <Link
             className="text-[#fff] text-[0.833vw] no-underline"
             to={"/auth"}

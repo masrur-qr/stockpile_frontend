@@ -25,7 +25,7 @@ export default function AdminCategories() {
         </Link>
 
         {/* add new button */}
-        <AddLink text="Add New category"/>
+        <AddLink text="Add New category" path="/admin/add/categories"/>
       </div>
     </div>
   );
