@@ -9,9 +9,26 @@ export default function AdminAddCategory() {
 
   const handleAddCategory = () => {
     const newCategory = {
-      title,
-      color,
+      Title: title,
+      Color_code: color,
     };
+
+    fetch("http://127.0.0.1:3232/add/category", {
+      method: "POST",
+      mode: "cors",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(newCategory),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        console.log("Category added:", data);
+      })
+      .catch((error) => {
+        console.error("Error adding category:", error);
+      });
 
     console.log(newCategory);
   };

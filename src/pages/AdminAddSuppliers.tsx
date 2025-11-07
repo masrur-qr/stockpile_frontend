@@ -11,13 +11,26 @@ export default function AdminAddSuppliers() {
 
   const handleAddSuplier = () => {
     const newSuplier = {
-      fullName,
-      phone,
-      location,
-      color,
+      Name: fullName,
+      Color_code: color,
     };
 
-    console.log(newSuplier);
+    fetch("http://127.0.0.1:3232/add/supplier", {
+      method: "POST",
+      mode: "cors",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(newSuplier),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        console.log("Supplier added:", data);
+      })
+      .catch((error) => {
+        console.error("Error adding supplier:", error);
+      });
   };
 
   return (
