@@ -15,7 +15,6 @@ export default function UsersPermissions() {
   const [activeContent, setActiveContent] = useState<DataItem[]>([]);
   console.log(activeContent);
   
-
   const handleActiveContent = (id: string) => {
     const element = data.find((el) => el.id === id);
     if (!element) return;

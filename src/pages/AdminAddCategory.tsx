@@ -1,8 +1,21 @@
+import { useState } from "react";
 import FormCardLayout from "../components/FormCardLayout/FormCardLayout";
 import Input from "../components/Input/Input";
 import SubmitButton from "../components/SubmitButton/SubmitButton";
 
 export default function AdminAddCategory() {
+  const [title, setTitle] = useState("");
+  const [color, setColor] = useState("");
+
+  const handleAddCategory = () => {
+    const newCategory = {
+      title,
+      color,
+    };
+
+    console.log(newCategory);
+  };
+
   return (
     <div className="flex-2 h-[100vh] bg-[#F3F4FF] px-[3.125vw] py-[2.604vw]">
       <div className="flex items-center gap-[1.563vw] mb-[2.083vw]">
@@ -18,7 +31,13 @@ export default function AdminAddCategory() {
             <span className="text-[#5F6073] text-[0.938vw] font-[600]">
               Choose Color label
             </span>
-            <input id="color" type="color" className="hidden opacity-[0]" />
+            <input
+              value={color}
+              onChange={(e) => setColor(e.target.value)}
+              id="color"
+              type="color"
+              className="hidden opacity-[0]"
+            />
             <div className="w-[11.458vw] h-[4.115vw] rounded-[0.521vw] border-dashed border-[#0085F9] flex items-center justify-center mt-[1.042vw]">
               <label
                 htmlFor="color"
@@ -29,9 +48,17 @@ export default function AdminAddCategory() {
             </div>
           </div>
           <div>
-            <Input label={"Title"} size={"large"} />
+            <Input
+              value={title}
+              setValue={setTitle}
+              label={"Title"}
+              size={"large"}
+            />
             <div className="mt-[1.875vw]">
-              <SubmitButton text="Add Category"  />
+              <SubmitButton
+                submitFunction={handleAddCategory}
+                text="Add Category"
+              />
             </div>
           </div>
         </div>
