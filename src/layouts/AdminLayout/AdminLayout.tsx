@@ -9,15 +9,58 @@ import SuppliersIcon from "../../../public/admin-images/suppliers.png";
 import CategoriesIcon from "../../../public/admin-images/categories.png";
 import UsersIcon from "../../../public/admin-images/users.png";
 import LogOutIcon from "../../../public/admin-images/logout.png";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function AdminLayout() {
-  const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(1);
+  const [open, setOpen] = useState<boolean>(() => {
+    try {
+      const v = localStorage.getItem("adminOpen");
+      return v ? v === "true" : false;
+    } catch {
+      return false;
+    }
+  });
+  const [active, setActive] = useState<number>(() => {
+    try {
+      const v = localStorage.getItem("adminActive");
+      return v ? Number(v) : 1;
+    } catch {
+      return 1;
+    }
+  });
+
+  // wrapper to persist active tab so it survives refresh
+  const handleSetActive = (id: number) => {
+    setActive(id);
+    try {
+      localStorage.setItem("adminActive", String(id));
+    } catch {
+      console.log();
+    }
+  };
 
   const handleOpenMenu = () => {
-    setOpen(!open);
+    const newOpen = !open;
+    setOpen(newOpen);
+    try {
+      localStorage.setItem("adminOpen", String(newOpen));
+    } catch {
+      console.log();
+    }
   };
+
+  // keep localStorage and state in sync if storage was changed elsewhere
+  useEffect(() => {
+    try {
+      const v = localStorage.getItem("adminActive");
+      if (v && Number(v) !== active) {
+        setActive(Number(v));
+      }
+    } catch {
+      console.log();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className="flex items-start">
@@ -39,7 +82,7 @@ export default function AdminLayout() {
           </div>
           <div className="mt-[2.24vw] w-full">
             <div
-              onClick={() => setActive(1)}
+              onClick={() => handleSetActive(1)}
               className="flex items-center gap-[0.781vw] mb-[0.729vw]"
             >
               <img
@@ -57,7 +100,7 @@ export default function AdminLayout() {
               </Link>
             </div>
             <div
-              onClick={() => setActive(2)}
+              onClick={() => handleSetActive(2)}
               className="flex items-center gap-[0.781vw] mb-[0.729vw]"
             >
               <img
@@ -75,7 +118,7 @@ export default function AdminLayout() {
               </Link>
             </div>
             <div
-              onClick={() => setActive(3)}
+              onClick={() => handleSetActive(3)}
               className="flex items-center gap-[0.781vw] mb-[1.146vw]"
             >
               <img
@@ -93,7 +136,7 @@ export default function AdminLayout() {
               </Link>
             </div>
             <div
-              onClick={() => setActive(4)}
+              onClick={() => handleSetActive(4)}
               className="flex items-center gap-[0.781vw] mb-[1.146vw]"
             >
               <img
@@ -134,7 +177,7 @@ export default function AdminLayout() {
                 } flex items-center gap-[0.781vw] ml-[1.302vw] h-[1.615vw] pl-[1.042vw] rounded-tl-[100vmax] rounded-bl-[100vmax] mb-[0.521vw] links`}
               >
                 <Link
-                  onClick={() => setActive(6)}
+                  onClick={() => handleSetActive(6)}
                   className={`${
                     active == 6 ? "text-[#0085F9]" : "text-[#fff]"
                   } text-[0.729vw]  no-underline links`}
@@ -149,7 +192,7 @@ export default function AdminLayout() {
                 } flex items-center gap-[0.781vw] ml-[1.302vw] h-[1.615vw] pl-[1.042vw] rounded-tl-[100vmax] rounded-bl-[100vmax] mb-[0.521vw] links`}
               >
                 <Link
-                  onClick={() => setActive(7)}
+                  onClick={() => handleSetActive(7)}
                   className={`${
                     active == 7 ? "text-[#0085F9]" : "text-[#fff]"
                   } text-[0.729vw]  no-underline links`}
