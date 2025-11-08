@@ -1,37 +1,41 @@
-import { useState } from "react";
-
 type DataItem = {
   id: string;
   content: string;
 };
 
-export default function UsersPermissions() {
+export default function UsersPermissions({
+  permissions,
+  setPermissions,
+}: {
+  permissions: DataItem[];
+  setPermissions: React.Dispatch<React.SetStateAction<DataItem[]>>;
+}) {
   const data: DataItem[] = [
     { id: "31231231231", content: "2334" },
     { id: "532423", content: "6323" },
     { id: "1242521", content: "8535" },
   ];
 
-  const [activeContent, setActiveContent] = useState<DataItem[]>([]);
-  console.log(activeContent);
-  
+  // const [activeContent, setActiveContent] = useState<DataItem[]>([]);
+  // console.log(activeContent);
+
   const handleActiveContent = (id: string) => {
     const element = data.find((el) => el.id === id);
     if (!element) return;
 
-    const isExist = activeContent.some((item) => item.id === element.id);
+    const isExist = permissions.some((item) => item.id === element.id);
 
     if (!isExist) {
-      setActiveContent((prev) => [...prev, element]);
+      setPermissions((prev) => [...prev, element]);
     } else {
-      setActiveContent((prev) => prev.filter((el) => el.id !== id));
+      setPermissions((prev) => prev.filter((el) => el.id !== id));
     }
   };
 
   return (
     <div className="pt-[1.9vw] flex items-center flex-wrap gap-[0.521vw]">
       {data.map((item) => {
-        const isActive = activeContent.some((el) => el.id === item.id);
+        const isActive = permissions.some((el) => el.id === item.id);
         return (
           <div
             key={item.id}

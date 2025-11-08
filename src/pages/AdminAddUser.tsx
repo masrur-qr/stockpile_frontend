@@ -4,13 +4,18 @@ import Input from "../components/Input/Input";
 import SubmitButton from "../components/SubmitButton/SubmitButton";
 import UsersPermissions from "../components/UsersPermissions/UsersPermissions";
 
+type DataItem = {
+  id: string;
+  content: string;
+};
+
 export default function AdminAddUser() {
   const [color, setColor] = useState("");
   const [fullName, setFullName] = useState("");
   const [login, setLogin] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
-  // const [permissions, setPermissions] = useState([]);
+  const [activeContent, setActiveContent] = useState<DataItem[]>([]);
 
   const handleAddUser = () => {
     const newUser = {
@@ -19,7 +24,7 @@ export default function AdminAddUser() {
       login,
       phone,
       password,
-      // permissions,
+      permissions: activeContent,
     };
 
     console.log(newUser);
@@ -97,7 +102,10 @@ export default function AdminAddUser() {
               >
                 Choose permissions
               </label>
-              <UsersPermissions />
+              <UsersPermissions
+                permissions={activeContent}
+                setPermissions={setActiveContent}
+              />
             </div>
             <div>
               <SubmitButton submitFunction={handleAddUser} text="Add User" />

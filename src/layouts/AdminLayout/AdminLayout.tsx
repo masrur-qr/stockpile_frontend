@@ -20,6 +20,16 @@ export default function AdminLayout() {
       return false;
     }
   });
+
+  const [open2, setOpen2] = useState<boolean>(() => {
+    try {
+      const v = localStorage.getItem("adminOpen2");
+      return v ? v === "true" : false;
+    } catch {
+      return false;
+    }
+  });
+
   const [active, setActive] = useState<number>(() => {
     try {
       const v = localStorage.getItem("adminActive");
@@ -44,6 +54,16 @@ export default function AdminLayout() {
     setOpen(newOpen);
     try {
       localStorage.setItem("adminOpen", String(newOpen));
+    } catch {
+      console.log();
+    }
+  };
+
+  const handleOpenMenu2 = () => {
+    const newOpen = !open2;
+    setOpen2(newOpen);
+    try {
+      localStorage.setItem("adminOpen2", String(newOpen));
     } catch {
       console.log();
     }
@@ -99,7 +119,56 @@ export default function AdminLayout() {
                 Dashboard
               </Link>
             </div>
+            <div className="flex items-center gap-[0.781vw] my-[1.146vw]">
+              <img
+                src={InvoiceIcon}
+                alt="DashBoardIcon"
+                className="w-[1.25vw] h-[1.25vw]"
+              />
+              <button
+                onClick={handleOpenMenu2}
+                className="text-[#fff] text-[0.833vw] pl-[0.781vw] no-underline border-none bg-transparent cursor-pointer"
+              >
+                Invoice
+              </button>
+            </div>
             <div
+              className={`border-l-[0.104vw] border-[#fff] ml-[0.521vw]  ${
+                open2 == true ? "h-[3.846vw] opacity-[1] mb-[1.146vw]" : "h-[0px] opacity-[0] mb-[0vw]"
+              } links-container`}
+            >
+              <div
+                className={`${
+                  active == 8 ? "bg-[#F3F4FF] text-[#0085F9]" : "text-[#fff]"
+                } flex items-center gap-[0.781vw] ml-[1.302vw] h-[1.615vw] pl-[1.042vw] rounded-tl-[100vmax] rounded-bl-[100vmax] mb-[0.521vw] links`}
+              >
+                <Link
+                  onClick={() => handleSetActive(8)}
+                  className={`${
+                    active == 8 ? "text-[#0085F9]" : "text-[#fff]"
+                  } text-[0.729vw]  no-underline links`}
+                  to={"/admin/products-list"}
+                >
+                  Products list
+                </Link>
+              </div>
+              <div
+                className={`${
+                  active == 9 ? "bg-[#F3F4FF] text-[#0085F9]" : "text-[#fff]"
+                } flex items-center gap-[0.781vw] ml-[1.302vw] h-[1.615vw] pl-[1.042vw] rounded-tl-[100vmax] rounded-bl-[100vmax] mb-[0.521vw] links`}
+              >
+                <Link
+                  onClick={() => handleSetActive(9)}
+                  className={`${
+                    active == 9 ? "text-[#0085F9]" : "text-[#fff]"
+                  } text-[0.729vw]  no-underline links`}
+                  to={"/admin/invoice-list"}
+                >
+                  Invoice List
+                </Link>
+              </div>
+            </div>
+            {/* <div
               onClick={() => handleSetActive(2)}
               className="flex items-center gap-[0.781vw] mb-[0.729vw]"
             >
@@ -116,7 +185,7 @@ export default function AdminLayout() {
               >
                 Invoice
               </Link>
-            </div>
+            </div> */}
             <div
               onClick={() => handleSetActive(3)}
               className="flex items-center gap-[0.781vw] mb-[1.146vw]"

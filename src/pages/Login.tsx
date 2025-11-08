@@ -54,16 +54,19 @@ export default function Login() {
           src={ConsoleLogo}
           alt="ConsoleLogo"
         />
-        <form onSubmit={handleLogin} className="bg-[#FFFFFF] w-[24.271vw] h-[18.906vw] border-[0.104vw] border-[#000] rounded-[0.521vw] p-[3.125vw]">
+        <form
+          onSubmit={handleLogin}
+          className="bg-[#FFFFFF] w-[24.271vw] border-[0.104vw] border-[#000] rounded-[0.521vw] p-[3.125vw]"
+        >
           <input
-            className="w-[18.021vw] h-[2.604vw] border-[0.104vw] rounded-[0.26vw] px-[1.563vw] mb-[0.781vw]"
+            className="w-[18.021vw] h-[2.604vw] border-[0.104vw] rounded-[0.26vw] px-[1.563vw] mb-[0.781vw] placeholder:text-[0.781vw]"
             type="text"
             placeholder="Login"
             value={login}
             onChange={(e) => setLogin(e.target.value)}
           />
           <input
-            className="w-[18.021vw] h-[2.604vw] border-[0.104vw] rounded-[0.26vw] px-[1.563vw] mb-[0.521vw]"
+            className="w-[18.021vw] h-[2.604vw] border-[0.104vw] rounded-[0.26vw] px-[1.563vw] mb-[0.521vw] placeholder:text-[0.781vw]"
             type="password"
             placeholder="Password"
             value={password}

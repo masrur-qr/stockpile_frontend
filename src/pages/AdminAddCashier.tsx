@@ -4,13 +4,18 @@ import Input from "../components/Input/Input";
 import SubmitButton from "../components/SubmitButton/SubmitButton";
 import UsersPermissions from "../components/UsersPermissions/UsersPermissions";
 
+type DataItem = {
+  id: string;
+  content: string;
+};
+
 export default function AdminAddCashier() {
   const [color, setColor] = useState("");
   const [fullName, setFullName] = useState("");
   const [login, setLogin] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
-  // const [permissions, setPermissions] = useState([]);
+  const [activeContent, setActiveContent] = useState<DataItem[]>([]);
 
   const handleAddCashier = () => {
     const newCashier = {
@@ -19,11 +24,10 @@ export default function AdminAddCashier() {
       login,
       phone,
       password,
-      // permissions
+      permissions: activeContent,
     };
 
     console.log(newCashier);
-    
   };
 
   return (
@@ -67,13 +71,29 @@ export default function AdminAddCashier() {
               />
             </div>
             <div className="mb-[1.875vw]">
-              <Input setValue={setLogin} value={login} label={"Login *"} size={"large"} />
+              <Input
+                setValue={setLogin}
+                value={login}
+                label={"Login *"}
+                size={"large"}
+              />
             </div>
             <div className="mb-[1.875vw]">
-              <Input setValue={setPhone} value={phone} label={"Phone *"} size={"large"} placeholder="+992" />
+              <Input
+                setValue={setPhone}
+                value={phone}
+                label={"Phone *"}
+                size={"large"}
+                placeholder="+992"
+              />
             </div>
             <div className="mb-[1.875vw]">
-              <Input setValue={setPassword} value={password} label={"Password *"} size={"large"} />
+              <Input
+                setValue={setPassword}
+                value={password}
+                label={"Password *"}
+                size={"large"}
+              />
             </div>
             <div className="mb-[1.875vw]">
               <label
@@ -82,10 +102,16 @@ export default function AdminAddCashier() {
               >
                 Choose permissions
               </label>
-              <UsersPermissions />
+              <UsersPermissions
+                permissions={activeContent}
+                setPermissions={setActiveContent}
+              />
             </div>
             <div>
-              <SubmitButton submitFunction={handleAddCashier} text="Add Cashier" />
+              <SubmitButton
+                submitFunction={handleAddCashier}
+                text="Add Cashier"
+              />
             </div>
           </div>
         </div>
