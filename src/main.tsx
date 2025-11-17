@@ -21,10 +21,21 @@ import AdminAddCashier from "./pages/AdminAddCashier.tsx";
 import AdminAddUser from "./pages/AdminAddUser.tsx";
 import AdminProductsList from "./pages/AdminProductsList.tsx";
 import AdminInvoiceList from "./pages/AdminInvoiceList.tsx";
+
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 
 const queryClient = new QueryClient();
+// /register/invoice
+// {
+//     "Supplier_id": "690de4057708408da883a3d2",
+//     "Title": "sabzavot"
+// }
+
+// /get/invoice
+
+// /update/invoice?invoice_id=690f1c6072cefd2b0d64c23f
+// /update/invoice?invoice_id=690f1c6072cefd2b0d64c23f
 
 createRoot(document.getElementById("root")!).render(
   <QueryClientProvider client={queryClient}>
