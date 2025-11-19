@@ -24,6 +24,7 @@ import AdminInvoiceList from "./pages/AdminInvoiceList.tsx";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import AdminAddInvoice from "./pages/AdminAddInvoice.tsx";
 
 const queryClient = new QueryClient();
 // /register/invoice
@@ -50,6 +51,7 @@ createRoot(document.getElementById("root")!).render(
         <Route path="admin" element={<AdminLayout />}>
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin/invoice" element={<AdminInvoice />} />
+          <Route path="/admin/add/invoice" element={<AdminAddInvoice />} />
           <Route path="/admin/products-list" element={<AdminProductsList />} />
           <Route path="/admin/invoice-list" element={<AdminInvoiceList />} />
           <Route path="/admin/suppliers" element={<AdminSuppliers />} />
