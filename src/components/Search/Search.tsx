@@ -26,7 +26,7 @@ export default function Search() {
           montserrat
           border-none
           rounded-full
-          bg-white
+          bg-[white]
           placeholder:text-[#B3B3B3]
           placeholder:font-[600]
           text-[0.625vw]

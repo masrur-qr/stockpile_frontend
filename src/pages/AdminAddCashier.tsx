@@ -1,9 +1,35 @@
+import { useState } from "react";
 import FormCardLayout from "../components/FormCardLayout/FormCardLayout";
 import Input from "../components/Input/Input";
 import SubmitButton from "../components/SubmitButton/SubmitButton";
 import UsersPermissions from "../components/UsersPermissions/UsersPermissions";
 
+type DataItem = {
+  id: string;
+  content: string;
+};
+
 export default function AdminAddCashier() {
+  const [color, setColor] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [login, setLogin] = useState("");
+  const [phone, setPhone] = useState("");
+  const [password, setPassword] = useState("");
+  const [activeContent, setActiveContent] = useState<DataItem[]>([]);
+
+  const handleAddCashier = () => {
+    const newCashier = {
+      color,
+      fullName,
+      login,
+      phone,
+      password,
+      permissions: activeContent,
+    };
+
+    console.log(newCashier);
+  };
+
   return (
     <div className="flex-2 h-[100vh] bg-[#F3F4FF] px-[3.125vw] py-[2.604vw]">
       <div className="flex items-center gap-[1.563vw] mb-[2.083vw]">
@@ -19,7 +45,13 @@ export default function AdminAddCashier() {
             <span className="text-[#5F6073] text-[0.938vw] font-[600]">
               Choose Color label
             </span>
-            <input id="color" type="color" className="hidden opacity-[0]" />
+            <input
+              value={color}
+              onChange={(e) => setColor(e.target.value)}
+              id="color"
+              type="color"
+              className="hidden opacity-[0]"
+            />
             <div className="w-[11.458vw] h-[4.115vw] rounded-[0.521vw] border-dashed border-[#0085F9] flex items-center justify-center mt-[1.042vw]">
               <label
                 htmlFor="color"
@@ -31,16 +63,37 @@ export default function AdminAddCashier() {
           </div>
           <div>
             <div className="mb-[1.875vw]">
-              <Input label={"Full Name *"} size={"large"} />
+              <Input
+                label={"Full Name *"}
+                size={"large"}
+                value={fullName}
+                setValue={setFullName}
+              />
             </div>
             <div className="mb-[1.875vw]">
-              <Input label={"Login *"} size={"large"} />
+              <Input
+                setValue={setLogin}
+                value={login}
+                label={"Login *"}
+                size={"large"}
+              />
             </div>
             <div className="mb-[1.875vw]">
-              <Input label={"Phone *"} size={"large"} placeholder="+992" />
+              <Input
+                setValue={setPhone}
+                value={phone}
+                label={"Phone *"}
+                size={"large"}
+                placeholder="+992"
+              />
             </div>
             <div className="mb-[1.875vw]">
-              <Input label={"Password *"} size={"large"} />
+              <Input
+                setValue={setPassword}
+                value={password}
+                label={"Password *"}
+                size={"large"}
+              />
             </div>
             <div className="mb-[1.875vw]">
               <label
@@ -49,10 +102,16 @@ export default function AdminAddCashier() {
               >
                 Choose permissions
               </label>
-              <UsersPermissions />
+              <UsersPermissions
+                permissions={activeContent}
+                setPermissions={setActiveContent}
+              />
             </div>
             <div>
-              <SubmitButton text="Add Cashier" />
+              <SubmitButton
+                submitFunction={handleAddCashier}
+                text="Add Cashier"
+              />
             </div>
           </div>
         </div>
