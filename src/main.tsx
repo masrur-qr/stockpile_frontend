@@ -21,32 +21,35 @@ import AdminAddCashier from "./pages/AdminAddCashier.tsx";
 import AdminAddUser from "./pages/AdminAddUser.tsx";
 import AdminProductsList from "./pages/AdminProductsList.tsx";
 import AdminInvoiceList from "./pages/AdminInvoiceList.tsx";
+import CashierLayout from "./layouts/CashierLayout/CashierLayout.tsx";
+import CashierPanel from "./pages/Cashier/CashierPanel.tsx";
+import Sell from "./pages/Cashier/Sell.tsx";
+import Return from "./pages/Cashier/Return.tsx";
+import Debts from "./pages/Cashier/Debts.tsx";
+import Remaining from "./pages/Cashier/Remaining.tsx";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import AdminAddInvoice from "./pages/AdminAddInvoice.tsx";
 
 const queryClient = new QueryClient();
-// /register/invoice
-// {
-//     "Supplier_id": "690de4057708408da883a3d2",
-//     "Title": "sabzavot"
-// }
-
-// /get/invoice
-
-// /update/invoice?invoice_id=690f1c6072cefd2b0d64c23f
-// /update/invoice?invoice_id=690f1c6072cefd2b0d64c23f
 
 createRoot(document.getElementById("root")!).render(
   <QueryClientProvider client={queryClient}>
     <BrowserRouter>
       <Routes>
         <Route element={<MainLayout />}>
-          <Route index element={<Home />} />
+          <Route  element={<Home />} />
         </Route>
         <Route element={<AuthLayout />}>
-          <Route path="auth" element={<Login />} />
+          <Route index element={<Login />} />
+        </Route>
+        <Route path="cashier" element={<CashierLayout />}>
+          <Route path="/cashier/panel" element={<CashierPanel />} />
+          <Route path="/cashier/sell" element={<Sell/>} />
+          <Route path="/cashier/return" element={<Return/>} />
+          <Route path="/cashier/bebts" element={<Debts/>} />
+          <Route path="/cashier/remaining" element={<Remaining/>} />
         </Route>
         <Route path="admin" element={<AdminLayout />}>
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
