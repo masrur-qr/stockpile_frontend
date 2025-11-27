@@ -21,7 +21,9 @@
     /* font-weight: <weight>; */
     font-style: normal;
 }
-
+body{
+  background-color: #F3F4FF;
+}
 .links-container {
   transition: all 0.5s;
   overflow: hidden;
@@ -156,4 +158,20 @@ table {
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+  margin-left: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5F6073;
+  border-radius: 10px;
 }
