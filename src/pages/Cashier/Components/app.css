@@ -1,0 +1,54 @@
+.switch_container {
+  display: inline-block;
+  position: relative;
+}
+
+.switch_checkbox {
+  display: none; /* Hide the default checkbox */
+}
+
+.switch_label {
+  display: block;
+  width: 2.66vw; /* Width of the switch track */
+  height: 1.418vw; /* Height of the switch track */
+  background-color: #C0CCD9; /* Off state background color */
+  border-radius: 0.827vw; /* Half of height for rounded corners */
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  position: relative;
+}
+
+.switch_label::after {
+  content: '';
+  position: absolute;
+  top: 0px;
+  left:0.118vw;
+  width: 1.418vw; /* Width of the toggle knob */
+  height: 1.418vw; /* Height of the toggle knob */
+  background-color: #ffffff; /* Knob color */
+  border-radius: 50%; /* Make it a circle */
+  transition: transform 0.3s ease;
+}
+
+/* Checked state styles */
+.switch_checkbox:checked + .switch_label {
+  background-color: #0085F9; /* On state background color */
+}
+
+.switch_checkbox:checked + .switch_label::after {
+  transform: translateX(1.3vw); /* Move knob to the right */
+  background-color: #ffffff;   /* Knob color when ON */
+  box-shadow: 0 0 8px 2px #0085F9; /* red glow */
+}
+/* ? Modal animation */
+
+
+.modal_animation_show{
+  transition: 600ms;
+  left: 3.546vw;
+}
+
+.modal_animation_hide{
+  left: -30%;
+  transition: 500ms;
+}

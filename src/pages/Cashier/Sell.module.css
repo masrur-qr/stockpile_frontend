@@ -1,0 +1,48 @@
+.hide{
+    display: flex;
+}
+.show{
+    display: none;
+}
+input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+@media(max-width: 1920px) {
+    
+}
+
+@media(max-width: 1692px) {
+    
+}
+
+@media(max-width: 1440px) {
+    
+}
+
+
+@media(max-width: 1280px) {
+    .product_search{
+        width: 31.806vw;
+    }
+    /* .product_search_result_section{
+        width: 31.806vw;
+    } */
+    /* .product_search_result_section_width{
+        width: 11.094vw;
+    } */
+
+    .show_hide_content_container{
+        display: flex;
+        gap: 1.563vw;
+    }
+    .hide{
+        display: none;
+    }
+    .show{
+        display: flex;
+    }
+ 
+}
+
+
