@@ -1,29 +1,30 @@
 // Icons
-import search_icon from "../../../public/cashier-images/search.svg";
 import search_submit_icon from "../../../public/cashier-images/searchsubmit.svg";
-import delete_icon from "../../../public/cashier-images/deleteicon.svg";
 import styles from "./Sell.module.css";
-import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
+import { useEffect, useState } from "react";
 
-import Decrementor from "./Components/Decrementor";
 import Toggle from "./Components/Toggle";
+import ProductList from "./Components/ProductList";
+import SellProductList from "./Components/SellProductList";
+import Search from "./Components/Search";
+import DebtSection from "./Components/DebtSection";
 import Modal from "./Components/Modal";
 import { cartService } from "../../services/cart.service";
 import type { ICart, IDebt } from "../../types/index";
 import { useMutation } from "@tanstack/react-query";
 import useAvailableProducts from "../../hooks/useCart";
+import axios from "axios";
 
 
 
 
 export default function Sell() {
-  const [OpenSearch, setOpenSearch] = useState(false)
   const [InDebt, setInDebt] = useState(false)
-  const [DebtId, setDebtId] = useState("")
   const [Payment_method, setPayment_method] = useState<string>("");
   const [ShowDebtSection, setShowDebtSection] = useState(false)
   const [ShowProductListSection, setShowProductListSection] = useState(false)
   const [TotalPrice, setTotalPrice] = useState(0)
+  
   interface ModelProps {
     id: number;
     type: string;
@@ -33,16 +34,13 @@ export default function Sell() {
   const [ShowModel, setShowModel] = useState<ModelProps[]>([]);
   const [SearchData, setSearchData] = useState<any[]>([])
   const [AvailableProduct, setAvailableProduct] = useState<any[]>([])
-  const [searchTerm, setSearchTerm] = useState("");
 
-  const { refetch } = useAvailableProducts(false);
+
+  // ? Requests Section
+  const { refetch, isError: ErrorProductList, error: ErrorProductListData } = useAvailableProducts(false);
 
   const {
     mutate: handleCreateCart,
-    data: CartData,
-    isPending: isCreateCartPending,
-    isError: isCreateCartError,
-    isSuccess: isCreateCartSuccess,
   } = useMutation({
     mutationFn: (newCart: Omit<ICart, "debt_id">) => cartService.createCart(newCart),
     onSuccess: (response) => {
@@ -60,11 +58,6 @@ export default function Sell() {
 
   const {
     mutate: handleCreateDebt,
-    data: DebtData,
-    isPending: isCreateDebtPending,
-    isError: isCreateDebtError,
-    isSuccess: isCreateDebtSuccess,
-
   } = useMutation({
     mutationFn: (newDebt: Omit<IDebt, "phone">) => cartService.createDebt(newDebt),
     onSuccess: (response) => {
@@ -90,18 +83,21 @@ export default function Sell() {
   });
 
   // ? Search function
-  const filteredProducts = AvailableProduct.filter((item) => {
-    const nameMatch = item.Product?.product_name
-      .toLowerCase()
-      .includes(searchTerm.toLowerCase());
+  useEffect(() => {
+    if (ShowProductListSection && axios.isAxiosError(ErrorProductListData)) {
+      createModal("error", `Error: ${ErrorProductListData.response?.data}`);
+    }
+  }, [ErrorProductList]);
 
-    const codeMatch = item.Product?.bar_codes?.some((code: string) =>
-      code.includes(searchTerm)
-    );
-
-    return nameMatch || codeMatch;
-  });
-
+  // ? Increments the total price
+  useEffect(() => {
+    if (SearchData.length == 0) {
+      setTotalPrice(0)
+    }
+    SearchData.map((item) => {
+      setTotalPrice(prev => (item?.average_price * item?.amount))
+    })
+  }, [SearchData]);
 
   // ? Create modal appending it data into list
   const createModal = (type: string, text: string) => {
@@ -113,15 +109,6 @@ export default function Sell() {
     ]);
 
   };
-  // ? Increments the total price
-  useEffect(() => {
-    if (SearchData.length == 0) {
-      setTotalPrice(0)
-    }
-    SearchData.map((item) => {
-      setTotalPrice(prev => (item?.average_price * item?.amount))
-    })
-  }, [SearchData]);
 
   const Save = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -135,7 +122,6 @@ export default function Sell() {
 
     e.currentTarget.reset();
   }
-
   const Debt = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
@@ -149,8 +135,9 @@ export default function Sell() {
     handleCreateDebt(newDebt);
     e.currentTarget.reset();
   }
-
   const UpdateSearchData = (product: any) => {
+    console.log("sadasda");
+
     setSearchData(prev => {
       // Check if product already exists
       const existingIndex = prev.findIndex(item => item.product_id === product.product_id);
@@ -198,7 +185,6 @@ export default function Sell() {
         if (!res.ok) {
           const data: any[] = JSON.parse(text);
           createModal("error", data[0]);
-          console.log("Error body:",);
         }
         return text;
       })
@@ -207,16 +193,13 @@ export default function Sell() {
 
         if (product.length == 1) return;
         UpdateSearchData(product)
-        if (SearchData.length > 1) {
-          setOpenSearch(prev => !prev)
-        }
+
       })
       .catch((error) => console.log(error)
       );
 
   };
 
-  console.log("Data fetched:", SearchData);
 
 
   return (
@@ -232,16 +215,7 @@ export default function Sell() {
 
       <form onSubmit={SearchResult} className="w-full flex justify-center items-center gap-[1.042vw]">
         <div className="relative ">
-          <div className="relative flex flex-col align-top justify-end">
-            <img src={search_icon} className={`${styles.search_icon} absolute w-[1.042vw] left-[0.887vw] top-[0.414vw]`} alt="" />
-            <input
-              type="search"
-              name="search"
-              placeholder="Search or scan product code"
-              autoComplete="off"
-              className={`${styles.product_search} outline-none  w-[27.069vw] h-[1.891vw] px-[3.042vw] py-[0.313vw] rounded-[2.604vw] border-[0.118vw] text-[0.677vw] border-[#B3B3B3] placeholder:font-[550]  placeholder:text-[0.677vw] `}
-            />
-          </div>
+          <Search />
         </div>
         <div onClick={async () => {
           setShowProductListSection(true)
@@ -253,48 +227,8 @@ export default function Sell() {
         </div>
       </form>
 
-
-
       <div className={`${styles.show_hide_content_container}`}>
-        <div className="bg-[#FFFFFF] w-full h-[18.144vw] rounded-[0.729vw] p-[1.773vw]">
-          <div className="flex w-full text-[0.768vw] justify-between font-[600] text-[#5F6073]  border-b-[0.118vw] border-[#B3B3B3] py-[0.296vw]">
-            <p className="w-[10.417vw]">Product Name</p>
-            <div className="flex gap-[.5vw] w-[10.417vw]">
-              <p>Price</p>
-              <p className="text-[#0085F9] font-[500]">‘Somoni’</p>
-            </div>
-            <p className="w-[10.417vw]">Amount</p>
-            <p className="text-end w-[10.417vw]">Action</p>
-          </div>
-          <div className="max-h-[13.061vw] overflow-y-auto pr-[0.591vw] scrollbar-gutter-stable">
-            {
-              SearchData.length > 0 ?
-                SearchData.map((item, index) => {
-                  return (
-                    <div key={item?.product_id} className="flex text-[0.709vw] justify-between items-center  border-b-[0.118vw] border-[#B3B3B3] py-[0.591vw] hover:border-[#0085F9]">
-                      <div className="w-[10.417vw] h-[1.418vw] flex items-center">
-                        <p className="">{item?.product_name}</p>
-                      </div>
-                      <div className="w-[10.417vw] h-[1.418vw] flex items-center">
-                        <p className="w-[10.417vw]">{item?.average_price}</p>
-                      </div>
-                      <div className="w-[10.417vw] h-[1.418vw]">
-                        <Decrementor SearchData={SearchData} setSearchData={setSearchData} pr_id={item?.product_id} />
-                      </div>
-                      <div onClick={()=> {
-                        setSearchData(prev => prev.filter(item => item.id === item?.product_id));
-                      }} className="flex cursor-pointer justify-end w-[9.417vw] h-[1.418vw]">
-                        <img src={delete_icon} alt="" />
-                      </div>
-                    </div>
-                  )
-                })
-                :
-                <div key={1} className="font-[500] text-[#B3B3B3] text-[2vw] text-center py-[4vw]">No Content Yet</div>
-            }
-          </div>
-        </div>
-
+        <SellProductList SearchData={SearchData} setSearchData={setSearchData} />
         {/* ? 1280 total section */}
         <form onSubmit={(e) => {
           if (InDebt) {
@@ -307,8 +241,8 @@ export default function Sell() {
           Save(e);
           e.currentTarget.reset();
 
-        }} className={`${styles.show} bg-[#FFFFFF] rounded-[0.729vw] px-[2.344vw] py-[1.563vw] flex flex-col justify-between `}>
-          <div className="flex flex-col gap-[2.344vw] ">
+        }} className={`${styles.show} bg-[#FFFFFF] rounded-[0.729vw] px-[2.344vw] py-[2.578vw] flex flex-col justify-between `}>
+          <div className="flex flex-col justify-between h-full ">
             <div className="flex">
               <div className="">
                 <p className="w-[10.417vw] h-[1.875vw] font-[600] text-[#5F6073] text-[0.768vw] ">Payment method</p>
@@ -320,7 +254,7 @@ export default function Sell() {
                       value={"Cash"}
                       type="radio"
                       required={true}
-                      className="accent-[#0085F9]"
+                      className="accent-[#0085F9] w-[1.25vw] h-[1.25vw]"
                       checked={Payment_method === "Cash"}
                       onChange={(e) => setPayment_method(e.target.value)}
                     />
@@ -334,7 +268,7 @@ export default function Sell() {
                       name="payment"
                       required={true}
                       type="radio"
-                      className="accent-[#0085F9]"
+                      className="accent-[#0085F9] w-[1.25vw] h-[1.25vw]"
                       checked={Payment_method === "Transfer"}
                       onChange={(e) => setPayment_method(e.target.value)}
                     />
@@ -354,134 +288,16 @@ export default function Sell() {
               <p className="w-[10.417vw] h-[1.418vw] text-end text-[#0085F9] text-[1.182vw] font-[600]">{TotalPrice}</p>
             </div>
           </div>
-          <button type="submit" className="h-[2.837vw] cursor-pointer border-none bg-[#47B841] rounded-[0.296vw] text-[1.182vw] text-[#ffff] font-[500]"> Save</button>
+          <button type="submit" className="h-[2.837vw] cursor-pointer border-none bg-[#47B841] rounded-[0.296vw] text-[1.182vw] text-[#ffff] font-[500]">Save</button>
 
         </form>
       </div>
+
 
       {/* ? Debt Section with user information */}
-      <div onClick={() => { setShowDebtSection(false) }} className={` ${ShowDebtSection ? "flex" : "hidden"} absolute top-[0] left-[0] h-full w-full bg-[#d9d9d991]  items-center justify-center`}>
-        <form onSubmit={Debt} onClick={(e) => e.stopPropagation()} className="rounded-[1.172vw] ">
-          <div className="bg-[#0085F9] rounded-tl-[1.172vw] rounded-tr-[1.172vw] py-[0.781vw] flex justify-end  px-[3.125vw] z-[-1]">
-            <button type="submit" className="rounded-[0.938vw] border-[#47B841] text-[#47B841] bg-[#ffffff] text-[1.094vw] border-[.1vw] w-fit h-fit font-[500] px-[1.953vw] py-[0.781vw] hover:bg-[#47B841] hover:text-[#ffffff]">Create Debt</button>
-          </div>
-          <div className=" flex flex-col gap-[0.781vw] py-[1.563vw] px-[3.125vw] bg-[#ffffff] rounded-bl-[1.172vw] rounded-br-[1.172vw]">
-            <div className="flex gap-[1.563vw]">
-              <div className="flex flex-col w-[33.828vw] gap-[0.781vw]">
-                <label htmlFor="c_name" className="text-[0.938vw] text-[#5F6073] font-[500]">Customer name *</label>
-                <input id="c_name" name="name_of" autoComplete="off" required={true} className="border-[.2vw] text-[0.887vw] text-[#5F6073] font-[400] rounded-[0.391vw] border-[#0085F9]  py-[0.781vw] px-[1.563vw] outline-none" type="text" />
-              </div>
-              <div className="flex flex-col w-[33.828vw] gap-[0.781vw]">
-                <label htmlFor="c_name" className="text-[0.938vw] text-[#5F6073] font-[500]">Phone</label>
-                <input id="c_name" autoComplete="off" name="phone" required={true} className="border-[.2vw] text-[0.887vw] text-[#5F6073] font-[400] rounded-[0.391vw] border-[#0085F9]  py-[0.781vw] px-[1.563vw] outline-none" type="text" />
-              </div>
-            </div>
-            <div className="w-full">
-              <div className="flex flex-col  gap-[0.781vw]">
-                <label htmlFor="c_name" className="text-[0.938vw] text-[#5F6073] font-[500]">Comment *</label>
-                <textarea id="c_name" name="comment" required={true} className="border-[.2vw] text-[0.887vw] text-[#5F6073] font-[400] h-[8.516vw] rounded-[0.391vw] border-[#0085F9]  py-[0.781vw] px-[1.563vw] outline-none" />
-              </div>
-            </div>
-          </div>
-        </form>
-      </div>
-
+      <DebtSection Debt={Debt} ShowDebtSection={ShowDebtSection} setShowDebtSection={setShowDebtSection} />
       {/* ? Product list section */}
-      <div onClick={() => { setShowProductListSection(false) }} className={` ${ShowProductListSection ? "flex" : "hidden"} absolute top-[0] left-[0] h-full w-full bg-[#d9d9d991] px-[3.546vw]  items-center justify-center`}>
-        <div onClick={(e) => e.stopPropagation()} className="w-full h-[34.574vw] bg-[#FFFFFF] mt-[4vw] rounded-[0.591vw] py-[0.768vw] flex flex-col gap-[1.773vw] px-[0.887vw]">
-          <div className="relative flex flex-col align-top justify-end">
-            <img src={search_icon} className={`${styles.search_icon} absolute w-[1.042vw] left-[0.887vw] top-[0.414vw]`} alt="" />
-            <input
-              type="search"
-              name="search"
-              placeholder="Search or scan product code"
-              autoComplete="off"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className={`${styles.product_search}  w-[27.069vw] h-[1.891vw] px-[3.042vw] py-[0.313vw] rounded-[2.604vw] border-[0.118vw] border-[#47B841] text-[0.677vw]  placeholder:font-[550]  placeholder:text-[0.677vw] outline-none `}
-            />
-          </div>
-          <div className="px-[0.591vw] border-[0.118vw] border-[#0085F9]  rounded-[0.591vw] h-full">
-            <div className="flex bg-[#FFFFFF] w-full  overflow-hidden text-[0.573vw] rounded-t-[0.591vw] font-[500] h-[1.418vw] items-center border-b-[.1vw] border-[#B3B3B3]">
-              <div className={` w-full flex`}>
-                <p>Product Name</p>
-              </div>
-              <div className={` flex w-full  justify-center`}>
-                <p>Price</p>
-                <p className="text-[#0085F9]">'Somoni'</p>
-              </div>
-              <div className={` w-full flex justify-center`}>
-                <p>Bar Code | Code</p>
-              </div>
-              <div className={` w-full flex justify-center`}>
-                <p>Ctegory</p>
-              </div>
-              <div className={` w-full flex justify-center`}>
-                <p>Amount</p>
-              </div>
-              <div className={` w-full flex justify-end`}>
-                <p>Action</p>
-              </div>
-            </div>
-
-            <div className="max-h-[27.955vw] overflow-y-auto">
-              {filteredProducts?.map((item) => {
-                return (
-                  <div key={item?.id} className="flex  border-b-[.1vw] border-[#B3B3B3] py-[0.296vw] hover:border-[#0085F9]">
-                    <div className={`w-full flex items-start `}>
-                      <p className="text-[#0085F9] font-[500] text-[0.591vw]">{item?.Product?.product_name}</p>
-                    </div>
-                    <div className={` w-full flex justify-center items-start `}>
-                      <p className="text-[#0085F9] font-[500] text-[0.591vw]">{item?.Average_Retail_price}</p>
-                    </div>
-                    <div className={` w-full gap-[0.118vw] py-[0.177vw] flex justify-center items-start `}>
-                      {
-                        item?.Product?.bar_codes?.map((code: string, index: number) => {
-                          return (
-                            <div key={index} className="w-fit px-[0.296vw] py-[0.177vw] border-[.1vw] flex items-center justify-center rounded-[0.118vw] border-[#0085F9]">
-                              <p className="text-[#0085F9] font-[500] text-[0.591vw]">{code}</p>
-                            </div>
-                          )
-                        })
-                      }
-                    </div>
-                    <div className={` w-full flex-wrap gap-[0.118vw] py-[0.177vw] flex justify-center items-start`}>
-                      {
-                        item?.Product?.category?.map((category: string, index: number) => {
-                          return (
-                            <div key={index} className="w-fit  px-[0.296vw] py-[0.177vw] border-[.1vw] flex items-center justify-center rounded-[0.118vw] border-[#0085F9]">
-                              <p className="text-[#0085F9] font-[500] text-[0.591vw]">{category}</p>
-                            </div>
-                          )
-                        })
-                      }
-                    </div>
-                    <div className={` w-full flex justify-center items-start`}>
-                      <p className="text-[#0085F9] font-[500] text-[0.591vw]">{item?.Total_Amount}</p>
-                    </div>
-                    <div className={` w-full flex justify-end items-start`} >
-                      <button
-                        onClick={() => {
-                          UpdateSearchData({
-                            "amount": 1,
-                            "product_name": item?.Product?.product_name,
-                            "average_price": item?.Average_Retail_price,
-                            "product_id": item?.id
-                          })
-                        }}
-                        className="w-[3.723vw]  cursor-pointer font-[600] h-full text-[0.591vw] text-[#0085F9] bg-[#ffffff] rounded-[0.709vw] flex items-center border-[.1vw] border-[#0085F9] justify-center hover:text-[#ffffff] hover:bg-[#0085F9]">Add</button>
-                    </div>
-                  </div>
-                )
-              })}
-
-
-            </div>
-
-          </div>
-        </div>
-      </div>
-
+      <ProductList ShowProductListSection={ShowProductListSection} UpdateSearchData={UpdateSearchData} setShowProductListSection={setShowProductListSection} AvailableProduct={AvailableProduct} />
 
       <form onSubmit={(e) => {
         if (InDebt) {
@@ -538,7 +354,6 @@ export default function Sell() {
         </div>
         <button type="submit" className="h-[2.837vw] cursor-pointer border-none bg-[#47B841] rounded-[0.296vw] text-[1.182vw] text-[#ffff] font-[500]"> Save</button>
       </form>
-
     </div>
   );
 }

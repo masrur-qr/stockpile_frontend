@@ -1,5 +1,5 @@
 import axios from "axios";
-import type { ICart,IDebt ,IAvailableProducts} from "../types/index";
+import type { ICart,IDebt ,IAvailableProducts,IReturn} from "../types/index";
 
 class CartService {
   private endpoint = "cart";
@@ -20,9 +20,23 @@ class CartService {
   
   private endpoint_debt = "debt/cart";
   createDebt(IDebt: Omit<IDebt, "phone">) {
-    return axios.put<ICart>(
+    return axios.put<IDebt>(
       `${import.meta.env.VITE_API_URL}/create/${this.endpoint_debt}`,
       IDebt,
+      {
+        withCredentials: true,
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }
+    );
+  }
+
+  private endpoint_return = "product";
+  createReturn(IReturn: Omit<IReturn, "debt_id">) {
+    return axios.post<IReturn>(
+      `${import.meta.env.VITE_API_URL}/return/${this.endpoint_return}`,
+      IReturn,
       {
         withCredentials: true,
         headers: {

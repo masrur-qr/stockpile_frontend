@@ -30,10 +30,10 @@ export default function Decrementor({ SearchData, setSearchData, pr_id }: Decrem
   };
 
   return (
-    <div className="container">
+    <div className="container w-fit">
       <div className="w-fit flex border-[0.1vw] border-[#0085F9] rounded-[0.296vw]">
         <a onClick={decrement} className="no-underline w-[2.364vw] text-[1.182vw] h-[1.418vw] flex items-center justify-center cursor-pointer">-</a>
-        <input type="text" value={value} readOnly className="w-[1.773vw] h-[1.418vw] text-center align-middle border-none text-[0.709vw]" />
+        <input type="text" value={value} readOnly className="w-[1.773vw] bg-[#0085f900] h-[1.418vw] text-center align-middle border-none text-[0.709vw]" />
         <a onClick={increment} className="no-underline w-[2.364vw] text-[1.182vw] h-[1.418vw] flex items-center justify-center cursor-pointer">+</a>
       </div>
     </div>

@@ -38,6 +38,10 @@ export interface product {
   code:number;
   type:string;
   category:string[];
+
+  amount:number;
+  product_id:string;
+  average_price:number;
 }
 
 export interface IAvailableProducts {
@@ -46,4 +50,60 @@ export interface IAvailableProducts {
   total_amount:number;
   average_retail_price:number;
   average_purchase_price:number;
+}
+
+export interface IReturn {
+  debt_id?: string;
+  payment_method: string;
+  state?: string;
+  products: product[];
+}
+
+export interface IDebts {
+  id?:string;
+  customer_name:string;
+  comment:string;
+  phone?:string;
+  status:string
+}
+
+export interface IDebtsPaybackInfo {
+  Debt:IDebts;
+  Cart:number;
+  Payback_log:number;
+  Return:number;
+  Remaining:number;
+}
+export interface IDebtsPayback {
+  debt_id?:string;
+  amount:number;
+  payback_method:string;
+}
+export interface IDebtLogs {
+  id?:string;
+  debt_id:string;
+  amount:number;
+  payback_method:string;
+  cashier_id:string;
+  session_id:string;
+  date:string;
+}
+export interface IDebtReturnLogs {
+  id?:string;
+  products: product[];
+  cashier_id:string;
+  session_id:string;
+  payment_method: string;
+  debt_id:string;
+  state?: string;
+  date:string;
+}
+export interface IDebtProducts {
+  id?:string;
+  cashier_id:string;
+  debt_id:string;
+  products: product[];
+  date:string;
+  payment_method: string;
+  status:string
 }
