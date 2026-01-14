@@ -41,19 +41,14 @@ export default function Login() {
 
   return (
     <div className="overflow-hidden flex items-center bg-[#F4F4F4]">
-      <div className="w-[45.479vw] h-[100vh]">
+      <div className="w-full bg-[#0085F9] h-screen flex items-center justify-center">
         <img
-          className="w-[100%] h-[100%]"
+          className="w-[18.75vw] h-[13.385vw]"
           src={LoginPicture}
           alt="LoginPicture"
         />
       </div>
-      <div className="flex-2 flex flex-col items-center justify-center">
-        <img
-          className="w-[24.271vw] h-[6.076vw] mb-[4.479vw]"
-          src={ConsoleLogo}
-          alt="ConsoleLogo"
-        />
+      <div className="flex flex-col w-full items-center justify-center">
         <form
           onSubmit={handleLogin}
           className="bg-[#FFFFFF] w-[24.271vw] border-[0.104vw] border-[#000] rounded-[0.521vw] p-[3.125vw]"

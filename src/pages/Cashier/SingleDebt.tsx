@@ -143,37 +143,15 @@ export default function SingleDebt(
                             </div>
                             <div className="bg-[#FFFFFF] rounded-[1.182vw] p-[1.182vw] w-full flex justify-center items-center gap-[1.182vw]">
                                 <div className="w-[3.546vw]">
-                                    <img src={return_icon} className="w-[3.546vw]" alt="" />
-                                </div>
-                                <div className="flex flex-col items-center justify-center gap-[1.182vw]">
-                                    <p className="text-[1.064vw] text-[#5F6073] font-[600]">Возврат </p>
-                                    <p className="text-[1.064vw] text-[#0085F9] font-[700]">{data?.Return} TJS</p>
-                                </div>
-                            </div>
-                            <div className="bg-[#FFFFFF] rounded-[1.182vw] p-[1.182vw] w-full flex justify-center items-center gap-[1.182vw]">
-                                <div className="w-[3.546vw]">
                                     <img src={remaining_icon} className="w-[3.546vw]" alt="" />
                                 </div>
                                 <div className="flex flex-col items-center justify-center gap-[1.182vw]">
                                     <p className="text-[1.064vw] text-[#5F6073] font-[600]">Остаток </p>
-                                    <p className="text-[1.064vw] text-[#0085F9] font-[700]">{data?.Remaining ?? 0   < 0 ? 0 : data?.Remaining} TJS</p>
+                                    <p className="text-[1.064vw] text-[#0085F9] font-[700]">{(data?.Cart??0) - (data?.Payback_log ?? 0)}  TJS</p>
                                 </div>
                             </div>
                         </div>
-                        <div className="flex gap-[1.182vw]">
-                            <div onClick={() => {
-                                setPayed(true)
-                                DebtPaybackRefetch()
-                            }} className={`w-fit px-[2.364vw] py-[1.182vw] hover:border-b-[.1vw] border-[#0085F9] cursor-pointer ${Payed ? "border-b-[.12vw] border-[#0085F9]" : ""}`}>
-                                <p className="text-[0.827vw] font-[600] text-[#0085F9] ">Payed</p>
-                            </div>
-                            <div onClick={() => {
-                                setPayed(false)
-                                DebtReturnRefetch()
-                            }} className={`w-fit  px-[2.364vw] py-[1.182vw] hover:border-b-[.1vw] border-[#0085F9] cursor-pointer ${!Payed ? "border-b-[.12vw] border-[#0085F9]" : ""}`}>
-                                <p className="text-[0.827vw] font-[600] text-[#0085F9] ">Returned</p>
-                            </div>
-                        </div>
+                       
 
                         <PaymentSection ShowPaymentSection={ShowPaymentSection} setShowPaymentSection={setShowPaymentSection} Payback={Payback} Payment_method={Payment_method} setPayment_method={setPayment_method} />
                         < div className="w-full h-fit  justify-between  gap-[1vw]   bg-[#FFFFFF] flex flex-col  rounded-[0.827vw] py-[0.887vw] px-[1.182vw] ">

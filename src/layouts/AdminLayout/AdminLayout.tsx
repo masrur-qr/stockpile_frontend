@@ -86,8 +86,8 @@ export default function AdminLayout() {
     <div className="flex items-start">
       <div className="w-[15.625vw] h-[100vh] bg-[#0085F9] text-[#fff] py-[3.021vw] pl-[3.542vw] flex flex-col justify-between items-start">
         <div className="w-full">
-          <div className="logo">
-            <img className="w-[8.542vw]" src={LogoImage} alt="LogoImage" />
+          <div className="logo w-full flex pl-[3vw] ">
+            <img className="w-[3.125vw] h-[2.865vw]" src={LogoImage} alt="LogoImage" />
           </div>
           <div className="mt-[1.927vw] flex items-center gap-[0.521vw]">
             <img
